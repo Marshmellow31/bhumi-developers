@@ -127,7 +127,7 @@ export default function Navbar() {
           >
             {/* Logo */}
             <Link href="/" className="flex items-center h-full">
-              <Logo className="w-auto h-10" light={false} />
+              <Logo className="w-auto h-11" light={false} />
             </Link>
 
             {/* ── Desktop Nav ── */}

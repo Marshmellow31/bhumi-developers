@@ -114,7 +114,7 @@ export default function Footer() {
 
             {/* Brand */}
             <div className="lg:col-span-1">
-              <div className="mb-6 -ml-2">
+              <div className="mb-6">
                 <Logo className="h-16 w-auto" light={false} />
               </div>
               <div className="flex gap-3">

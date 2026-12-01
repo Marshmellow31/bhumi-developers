@@ -102,9 +102,9 @@ export const metadata: Metadata = {
       "Bharuch's most trusted real estate developer since 1995. Premium residential flats, commercial shops & offices, villas, and townships across South Gujarat.",
     images: [
       {
-        url: "/logo.png",
-        width: 800,
-        height: 600,
+        url: "/logo.webp",
+        width: 2400,
+        height: 1490,
         alt: "Bhumi Developers logo",
       },
     ],
@@ -114,7 +114,7 @@ export const metadata: Metadata = {
     title: "Bhumi Developers | Premium Real Estate in Bharuch, Gujarat",
     description:
       "Bharuch's most trusted real estate developer since 1995. Premium residential, commercial, and township projects across South Gujarat.",
-    images: ["/logo.png"],
+    images: ["/logo.webp"],
   },
 };
 
@@ -136,8 +136,8 @@ const organizationJsonLd = {
   "@id": `${SITE_URL}/#organization`,
   name: SITE_NAME,
   url: SITE_URL,
-  logo: `${SITE_URL}/logo.png`,
-  image: `${SITE_URL}/logo.png`,
+  logo: `${SITE_URL}/logo.webp`,
+  image: `${SITE_URL}/logo.webp`,
   description:
     "Bhumi Developers is Bharuch's most trusted real estate developer since 1995, building premium residential, commercial, hospitality, and township projects across South Gujarat.",
   foundingDate: "1995",

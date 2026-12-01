@@ -37,7 +37,7 @@ export default function BrandLoader({ leaving, zIndex = 10000 }: Props) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.15, ease: "easeOut" }}
         >
-          <Logo className="h-14 w-auto" light={false} />
+          <Logo className="h-16 w-auto" light={false} />
         </motion.div>
 
         {/* Eyebrow */}
