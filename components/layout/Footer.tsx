@@ -58,36 +58,35 @@ export default function Footer() {
       <div className="h-px bg-gradient-to-r from-transparent via-champagne/40 to-transparent" />
 
       {/* Group Companies Strip */}
-      <div>
+      <div id="associated-companies">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 py-12">
           <div className="flex flex-col items-center gap-6">
             <span className="text-[10px] tracking-[0.35em] uppercase text-white/40 font-body font-semibold text-center">Associated Companies</span>
             <div className="flex items-center justify-center gap-3 sm:gap-6 md:gap-8 w-full">
               {[
-                { 
-                  src: "/images/BD Buildcon.png",  
-                  alt: "BD Buildcon LLP",           
-                  scale: 1.3, 
-                  noBg: true, 
+                {
+                  src: "/images/bd-buildcon-logo.svg",
+                  alt: "BD Buildcon LLP",
+                  scale: 1,
+                  height: 54,
                   href: "https://www.bdbuildcon.com/",
-                  allowOverflow: true
                 },
                 { src: "/images/kiranveda.png",     alt: "Kiranveda Hospitality LLP",  scale: 1.5, noBg: true },
                 { src: "/images/dra-narmada.jpeg",  alt: "DRA Narmada",                scale: 0.85 },
                 { src: "/images/venus-reality.png", alt: "Venus Reality",              scale: 1.1, noBg: true },
-              ].map(({ src, alt, scale, noBg, href, allowOverflow }) => {
+              ].map(({ src, alt, scale, height = 80, noBg, href }) => {
                 const content = (
                   <div
-                    className={`w-[70px] h-[70px] sm:w-20 sm:h-20 md:w-24 md:h-24 shrink-0 flex items-center justify-center p-1 sm:p-2 transition-transform duration-300 hover:scale-[1.03] ${noBg ? "" : "bg-white/90"} ${allowOverflow ? "overflow-visible" : "overflow-hidden"}`}
+                    className={`w-[70px] h-[70px] sm:w-20 sm:h-20 md:w-24 md:h-24 shrink-0 flex items-center justify-center p-1 sm:p-2 overflow-hidden transition-transform duration-300 hover:scale-[1.03] ${noBg ? "" : "bg-white"}`}
                     title={alt}
                   >
                     <Image
                       src={src}
                       alt={alt}
                       width={80}
-                      height={80}
+                      height={height}
                       className="object-contain"
-                      style={{ transform: `scale(${scale})`, width: "auto", height: "auto", maxWidth: allowOverflow ? "none" : "100%", maxHeight: allowOverflow ? "none" : "100%" }}
+                      style={{ transform: `scale(${scale})`, width: "auto", height: "auto", maxWidth: "100%", maxHeight: "100%" }}
                     />
                   </div>
                 );

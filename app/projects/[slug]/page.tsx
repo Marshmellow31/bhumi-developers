@@ -14,10 +14,9 @@ import ProjectGalleryGrid from "@/components/projects/ProjectGalleryGrid";
 import ProjectDocuments from "@/components/projects/ProjectDocuments";
 
 const PROJECT_LOGOS: Record<string, string> = {
-  "central-square": "/images/central-square-logo.webp",
+  "central-square": "/images/central-square-logo.svg",
   "solitaire-pallazzo": "/images/solitaire-pallazzo-logo.webp",
   "city-center": "/images/city-center-logo.webp",
-  "pritam-residency": "/images/pritam-residency-logo.svg",
 };
 
 interface Props {
