@@ -7,6 +7,7 @@ import { z } from "zod";
 import { motion } from "framer-motion";
 import { MapPin, Phone, Mail, Clock, Send } from "lucide-react";
 import Button from "@/components/ui/Button";
+import { OFFICE_MAP_QUERY } from "@/lib/site";
 
 const schema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
@@ -94,12 +95,12 @@ export default function ContactClient() {
           {/* Contact Info */}
           <div className="lg:col-span-2 flex flex-col gap-6">
             <div>
-              <h2
+              <h1
                 className="text-2xl font-bold text-primary mb-2"
                 style={{ fontFamily: "var(--font-playfair)" }}
               >
-                Our Office
-              </h2>
+                Contact Bhumi Developers
+              </h1>
               <div className="w-10 h-px bg-primary/30 mt-3" />
             </div>
             <div className="flex flex-col gap-5">
@@ -130,7 +131,8 @@ export default function ContactClient() {
             {/* Map */}
             <div className="mt-8 flex flex-col gap-4">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3711.2464730606994!2d72.99788277598816!3d21.710967980119853!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be020b174ea303f%3A0x3d58094e951d1872!2sBhumi%20House%2C%20Station%20Road%2C%20Bharuch%2C%20Gujarat!5e0!3m2!1sen!2sin!4v1716200000000"
+                src={`https://www.google.com/maps?q=${OFFICE_MAP_QUERY}&output=embed`}
+                title="Millennium Arcade, Bhumi Developers’ office building in Bharuch"
                 width="100%"
                 height="300"
                 style={{ border: 0 }}
@@ -139,13 +141,14 @@ export default function ContactClient() {
                 referrerPolicy="no-referrer-when-downgrade"
                 className="border border-border"
               />
-              <a href="https://maps.app.goo.gl/MA1FPwTGTEpoPFp16" target="_blank" rel="noopener noreferrer">
-                <Button variant="outline" size="md" className="w-full justify-center">
-                  Get Directions
-                  <MapPin size={14} />
-                </Button>
+              <a href={`https://www.google.com/maps/dir/?api=1&destination=${OFFICE_MAP_QUERY}`} target="_blank" rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 border border-primary px-7 py-3.5 text-xs uppercase tracking-widest font-semibold text-primary hover:bg-primary hover:text-white">
+                Directions to Millennium Arcade <MapPin size={14} />
               </a>
             </div>
+            <p className="font-body text-sm text-charcoal">
+              For industrial construction enquiries, <a href="https://www.bdbuildcon.com/contact" className="text-primary underline">contact BD Buildcon LLP</a>.
+            </p>
           </div>
 
           {/* Form */}

@@ -89,8 +89,6 @@ export const metadata: Metadata = {
   other: {
     "geo.region": "IN-GJ",
     "geo.placename": "Bharuch",
-    "geo.position": "21.710968;72.997883",
-    ICBM: "21.710968, 72.997883",
   },
   openGraph: {
     type: "website",
@@ -144,7 +142,6 @@ const organizationJsonLd = {
   email: "contact@bhumidevelopers.co.in",
   telephone: "+918511566682",
   priceRange: "₹28 L – ₹2.4 Cr",
-  hasMap: "https://maps.google.com/?q=21.710968,72.997883",
   contactPoint: {
     "@type": "ContactPoint",
     telephone: "+918511566682",
@@ -161,11 +158,6 @@ const organizationJsonLd = {
     postalCode: "392001",
     addressCountry: "IN",
   },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: 21.710968,
-    longitude: 72.997883,
-  },
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",
@@ -181,7 +173,6 @@ const organizationJsonLd = {
       closes: "19:00",
     },
   ],
-  sameAs: ["https://www.instagram.com/bd_buildcon/"],
   areaServed: ["Bharuch", "South Gujarat", "Vadodara", "Mumbai"],
   slogan: "Shaping Modern Spaces",
   knowsAbout: [

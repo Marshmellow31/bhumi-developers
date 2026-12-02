@@ -7,7 +7,7 @@ import Image from "next/image";
 
 const socialLinks = [
   {
-    label: "Instagram",
+    label: "BD Buildcon on Instagram",
     href: "https://www.instagram.com/bd_buildcon/",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
@@ -69,7 +69,7 @@ export default function Footer() {
                   alt: "BD Buildcon LLP",           
                   scale: 1.3, 
                   noBg: true, 
-                  href: "https://bdbuildcon.com/",
+                  href: "https://www.bdbuildcon.com/",
                   allowOverflow: true
                 },
                 { src: "/images/kiranveda.png",     alt: "Kiranveda Hospitality LLP",  scale: 1.5, noBg: true },
@@ -125,6 +125,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={label}
+                    title={label}
                     className="w-9 h-9 border border-white/12 flex items-center justify-center text-white/35 hover:border-champagne hover:text-champagne transition-colors duration-300"
                   >
                     {icon}
