@@ -76,6 +76,12 @@ body.cursor-active * {
   cursor: none !important;
 }
 
+/* A modal dialog enters the browser's top layer, above the custom cursor. */
+body.cursor-active:has(dialog:modal),
+body.cursor-active:has(dialog:modal) * {
+  cursor: revert !important;
+}
+
 
 /* ── Horizontal marquee ─────────────────────── */
 @keyframes marquee {
