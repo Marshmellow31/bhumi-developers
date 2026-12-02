@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Dev-only preview pages (404 in production); listed explicitly so Tailwind always scans them. */
+@source "./local-preview";
 
 @theme {
   /* ── Core foundation (neutral near-black) ───────────── */

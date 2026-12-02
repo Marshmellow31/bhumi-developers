@@ -179,7 +179,7 @@ export const projects: Project[] = [
       "Engineering Standard Construction"
     ],
     description:
-      "Solitaire Palazzo is a premium G+14 residential development in the prime location of Tavra, offering spacious 3 BHK residences with beautiful views of the Narmada River. Designed for comfortable family living, the project combines well-planned homes, modern amenities, and a convenient location, creating a lifestyle that is both practical and enjoyable.",
+      "Solitaire Pallazzo is a premium G+14 residential development in the prime location of Tavra, offering spacious 3 BHK residences with beautiful views of the Narmada River. Designed for comfortable family living, the project combines well-planned homes, modern amenities, and a convenient location, creating a lifestyle that is both practical and enjoyable.",
     amenities: [
       "Gym",
       "Private Sky Deck",
