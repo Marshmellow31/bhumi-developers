@@ -5,6 +5,7 @@ import { motion, type Variants } from "framer-motion";
 interface SectionHeadingProps {
   eyebrow?: string;
   title: string;
+  as?: "h1" | "h2";
   subtitle?: string;
   align?: "left" | "center" | "right";
   light?: boolean;
@@ -41,11 +42,13 @@ const subtitleVariants: Variants = {
 export default function SectionHeading({
   eyebrow,
   title,
+  as = "h2",
   subtitle,
   align = "center",
   light = false,
   animate = false,
 }: SectionHeadingProps) {
+  const Heading = as === "h1" ? motion.h1 : motion.h2;
   const alignClass = {
     left:   "text-left  items-start",
     center: "text-center items-center",
@@ -74,7 +77,7 @@ export default function SectionHeading({
       )}
 
       <div className="overflow-hidden">
-        <motion.h2
+        <Heading
           variants={itemVariants}
           className={`text-3xl md:text-4xl lg:text-5xl font-bold leading-tight font-heading ${
             light ? "text-white" : "text-primary"
@@ -82,7 +85,7 @@ export default function SectionHeading({
           style={{ fontFamily: "var(--font-playfair)" }}
         >
           {title}
-        </motion.h2>
+        </Heading>
       </div>
 
       {eyebrow && (

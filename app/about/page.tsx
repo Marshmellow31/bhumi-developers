@@ -5,12 +5,12 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import CTABanner from "@/components/home/CTABanner";
 import AnimatedCounter from "@/components/ui/AnimatedCounter";
 import AwardsSection from "@/components/about/AwardsSection";
-import { SITE_URL } from "@/lib/site";
+import { BD_BUILDCON_URL, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "About Us — 35+ Years of Building in Bharuch",
+  title: { absolute: "About Bhumi Developers | Real Estate in Bharuch" },
   description:
-    "Learn about Bhumi Developers — over 35 years of building premium real estate in Bharuch and South Gujarat. 50+ projects, 72 lakh+ sq ft delivered.",
+    "Learn about Bhumi Developers’ residential and commercial projects in Bharuch and its connection to industrial EPC contractor BD Buildcon LLP.",
   alternates: { canonical: "/about" },
 };
 
@@ -28,9 +28,15 @@ const jsonLd = [
     "@type": "AboutPage",
     "@id": `${SITE_URL}/about#page`,
     url: `${SITE_URL}/about`,
-    name: "About Bhumi Developers — 35+ Years of Building in Bharuch",
+    name: "About Bhumi Developers in Bharuch",
     isPartOf: { "@id": `${SITE_URL}/#website` },
     about: { "@id": `${SITE_URL}/#organization` },
+    mentions: {
+      "@type": "Organization",
+      "@id": `${BD_BUILDCON_URL}/#organization`,
+      name: "BD Buildcon LLP",
+      url: BD_BUILDCON_URL,
+    },
     description:
       "Bhumi Developers has been building premium real estate in Bharuch and South Gujarat since 1995 — 50+ projects, 72 lakh+ sq ft delivered, trusted by thousands of families.",
     inLanguage: "en-IN",
@@ -57,9 +63,10 @@ export default function AboutPage() {
       <div className="bg-primary pt-36 pb-20">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <SectionHeading
+            as="h1"
             eyebrow="Our Story"
-            title="Over 35 Years of Building Dreams"
-            subtitle="From a single plot in Bharuch to South Gujarat's most respected developer — this is our story."
+            title="About Bhumi Developers"
+            subtitle="From a single plot in Bharuch to residential and commercial projects across South Gujarat."
             align="center"
             light
             animate
@@ -222,6 +229,22 @@ export default function AboutPage() {
         </div>
       </div>
 
+
+      <section aria-labelledby="industrial-construction" className="bg-surface border-y border-champagne/20 py-14">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <h2 id="industrial-construction" className="text-2xl font-bold font-heading text-primary">
+            Industrial construction in Bharuch
+          </h2>
+          <p className="mt-3 max-w-2xl text-charcoal font-body leading-relaxed">
+            BD Buildcon LLP began as Bhumi Developers, a civil contracting firm in Bharuch.
+            Explore{' '}
+            <a href={BD_BUILDCON_URL} className="font-semibold text-primary underline underline-offset-4">
+              BD Buildcon LLP’s industrial EPC services
+            </a>{' '}
+            for civil, mechanical, and turnkey construction.
+          </p>
+        </div>
+      </section>
 
       {/* Awards & Recognition */}
       <AwardsSection />

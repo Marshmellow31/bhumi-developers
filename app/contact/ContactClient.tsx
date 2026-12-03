@@ -7,7 +7,7 @@ import { z } from "zod";
 import { motion } from "framer-motion";
 import { MapPin, Phone, Mail, Clock, Send } from "lucide-react";
 import Button from "@/components/ui/Button";
-import { OFFICE_MAP_QUERY } from "@/lib/site";
+import { BD_BUILDCON_URL, OFFICE_MAP_QUERY } from "@/lib/site";
 
 const schema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
@@ -147,7 +147,7 @@ export default function ContactClient() {
               </a>
             </div>
             <p className="font-body text-sm text-charcoal">
-              For industrial construction enquiries, <a href="https://www.bdbuildcon.com/contact" className="text-primary underline">contact BD Buildcon LLP</a>.
+              For industrial construction enquiries, <a href={`${BD_BUILDCON_URL}/contact`} className="text-primary underline">contact BD Buildcon LLP</a>.
             </p>
           </div>
 

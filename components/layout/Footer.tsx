@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Phone, Mail, MapPin } from "lucide-react";
 import Logo from "@/components/ui/Logo";
 import Image from "next/image";
+import { BD_BUILDCON_URL } from "@/lib/site";
 
 const socialLinks = [
   {
@@ -69,7 +70,7 @@ export default function Footer() {
                   alt: "BD Buildcon LLP",
                   scale: 1,
                   height: 54,
-                  href: "https://www.bdbuildcon.com/",
+                  href: BD_BUILDCON_URL,
                 },
                 { src: "/images/kiranveda.png",     alt: "Kiranveda Hospitality LLP",  scale: 1.5, noBg: true },
                 { src: "/images/dra-narmada.jpeg",  alt: "DRA Narmada",                scale: 0.85 },
@@ -116,6 +117,12 @@ export default function Footer() {
               <div className="mb-6">
                 <Logo className="h-16 w-auto" light={false} />
               </div>
+              <a
+                href={BD_BUILDCON_URL}
+                className="mb-5 inline-block text-sm font-body text-white/75 underline underline-offset-4 hover:text-champagne"
+              >
+                BD Buildcon LLP · Industrial EPC
+              </a>
               <div className="flex gap-3">
                 {socialLinks.map(({ label, href, icon }) => (
                   <a
