@@ -50,6 +50,12 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async rewrites() {
+    return [
+      // Standalone festival game (static page, no site navbar or popups)
+      { source: "/spice-of-bharuch", destination: "/spice-of-bharuch/index.html" },
+    ];
+  },
   async redirects() {
     return Object.entries(DRIVE_DOCUMENT_REDIRECTS).map(([file, driveId]) => ({
       source: `/documents/${file}`,
