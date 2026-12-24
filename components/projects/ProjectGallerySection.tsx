@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { MapPin, ZoomIn, ArrowLeft } from "lucide-react";
+import { MapPin, ZoomIn, ArrowLeft, Box } from "lucide-react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import GalleryModal from "@/components/ui/GalleryModal";
@@ -16,6 +16,7 @@ interface ProjectGallerySectionProps {
   tagline?: string;
   statusColors: Record<string, string>;
   video?: string;
+  tour3d?: string;
 }
 
 export default function ProjectGallerySection({
@@ -27,6 +28,7 @@ export default function ProjectGallerySection({
   tagline,
   statusColors,
   video,
+  tour3d,
 }: ProjectGallerySectionProps) {
   const [isGalleryOpen, setIsGalleryOpen] = useState(false);
   const galleryImages = gallery.length > 0 ? gallery : [image];
@@ -109,6 +111,17 @@ export default function ProjectGallerySection({
                 <MapPin size={14} className="text-amber-500/70 shrink-0" />
                 {location}
               </p>
+              {tour3d && (
+                // A plain link: the walkthrough is a static page outside the app
+                <a
+                  href={tour3d}
+                  onClick={(e) => e.stopPropagation()}
+                  className="pointer-events-auto mt-6 inline-flex items-center gap-2 bg-amber-500 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.15em] font-body text-primary transition-colors duration-200 hover:bg-amber-400"
+                >
+                  <Box size={16} aria-hidden="true" />
+                  View in 3D
+                </a>
+              )}
             </div>
 
             {/* Right: subtle tagline watermark on large screens */}

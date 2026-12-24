@@ -38,6 +38,8 @@ export interface Project {
   floorPlans?: FloorPlan[];
   contact?: ProjectContact;
   video?: string;
+  /** Address of the project's 3D walkthrough, a standalone page in /public. */
+  tour3d?: string;
   mapUrl?: string;
   coordinates?: { lat: number; lng: number };
   /** Hand-written search metadata; falls back to generated values when absent. */
@@ -112,6 +114,7 @@ export const projects: Project[] = [
     id: "8",
     slug: "solitaire-pallazzo",
     name: "Solitaire Pallazzo",
+    tour3d: "/solitaire-3d",
     tagline: "3-BHK Luxury Residence",
     seo: {
       title: "Solitaire Pallazzo — 3 BHK Flats in Tavra, Bharuch",

@@ -48,12 +48,19 @@ const nextConfig: NextConfig = {
         source: "/(.*)",
         headers: securityHeaders,
       },
+      {
+        // 3D walkthrough: every file but the page itself carries a hash of its contents in its name
+        source: "/solitaire-3d/:file(.+\\.[0-9a-f]{10}\\.(?:bin|js))",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
     ];
   },
   async rewrites() {
     return [
       // Standalone festival game (static page, no site navbar or popups)
       { source: "/spice-of-bharuch", destination: "/spice-of-bharuch/index.html" },
+      // 3D walkthrough of Solitaire Pallazzo (static page, built outside this repo)
+      { source: "/solitaire-3d", destination: "/solitaire-3d/index.html" },
     ];
   },
   async redirects() {

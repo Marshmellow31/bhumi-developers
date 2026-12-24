@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Image from "next/image";
-import { MapPin, Home, Calendar, Layers, Phone, Mail, Store } from "lucide-react";
+import { MapPin, Home, Calendar, Layers, Phone, Mail, Store, Box } from "lucide-react";
 import { getProjectBySlug, projects, type Project } from "@/data/projects";
 import { formatPrice } from "@/lib/utils";
 import { getDocumentUrls } from "@/lib/documents";
@@ -137,6 +137,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         tagline={project.tagline}
         statusColors={statusColors}
         video={project.video}
+        tour3d={project.tour3d}
       />
 
       {/* Content */}
@@ -314,6 +315,15 @@ export default async function ProjectDetailPage({ params }: Props) {
                     Enquire Now
                   </Button>
                 </Link>
+                {project.tour3d && (
+                  <a
+                    href={project.tour3d}
+                    className="inline-flex w-full items-center justify-center gap-2 border border-amber-500 bg-amber-500 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.15em] font-body text-primary transition-colors duration-200 hover:bg-amber-400"
+                  >
+                    <Box size={16} aria-hidden="true" />
+                    View in 3D
+                  </a>
+                )}
                 {project.brochure && (
                   <a
                     href={getDocumentUrls(project.brochure).view}
