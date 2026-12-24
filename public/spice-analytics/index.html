@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Masala Maze: live numbers</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/icon.png">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#F0E6D0;color:#111;font:400 15px/1.5 Inter,"Segoe UI",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:980px;margin:0 auto;padding:22px 16px 48px}
+h1,h2,.big{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.15}
+h1{font-size:28px}h2{font-size:20px}
+.sub{color:#4F453A;font-size:14px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:16px}
+button,input{font:inherit;color:inherit}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button{min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid #C9A96E;background:none;font-weight:600;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#111;border-color:#111;color:#FFF8EA}
+:focus-visible{outline:3px solid #7A5535;outline-offset:2px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:#FFF8EA;border-radius:18px;padding:18px;min-width:0}
+.wide{grid-column:1/-1}
+.big{font-size:38px;margin:2px 0;font-variant-numeric:lining-nums}
+.tile p:first-child{font-weight:600}
+.card h2+.sub{margin:4px 0 14px}
+.row{display:grid;grid-template-columns:minmax(96px,34%) 1fr 56px;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.row b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.track{height:14px;background:#EFE3CB;border-radius:0 4px 4px 0;overflow:hidden}
+.track i{display:block;height:100%;background:#C9252B;border-radius:0 4px 4px 0}
+.cols{display:flex;gap:2px;height:150px;align-items:flex-end;border-bottom:1px solid #C9A96E}
+.cols button{flex:1;min-width:0;height:100%;padding:0;border:0;background:none;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:12px;font-weight:600;cursor:default}
+.cols i{display:block;width:100%;max-width:26px;background:#C9252B;border-radius:4px 4px 0 0}
+.cols button:hover i,.cols button:focus i{background:#8E171C}
+.hrs{display:flex;gap:2px;font-size:12px;color:#4F453A;margin-top:4px}.hrs span{flex:1;min-width:0;text-align:center;white-space:nowrap}
+.tip{min-height:22px;font-size:14px;margin-top:8px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}.facts b{display:block;font-size:18px}
+.note{font-size:13px;color:#4F453A;margin-top:16px}
+.lock{max-width:420px;margin:12vh auto 0}.lock input{width:100%;min-height:50px;border-radius:12px;border:1.5px solid #C9A96E;background:#fff;padding:0 14px;margin:14px 0 10px}
+.go{width:100%;min-height:50px;border:0;border-radius:12px;background:#111;color:#FFF8EA;font-weight:600;cursor:pointer}
+.err{color:#A3161C;font-weight:600;min-height:22px;margin-top:8px}
+.link{background:none;border:0;text-decoration:underline;min-height:44px;cursor:pointer;font-size:14px}
+[hidden]{display:none!important}
+@media(min-width:760px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.facts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:759px){.half{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<main>
+  <form class="card lock" id="lock" hidden>
+    <h2>Masala Maze numbers</h2>
+    <label for="key" class="sub">Paste the private key to open this page</label>
+    <input id="key" type="password" autocomplete="off" required>
+    <button class="go">Open</button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+  <div id="page" hidden>
+    <header><div><h1>The Masala Maze</h1><p class="sub" id="when"></p></div><button class="link" id="out">Lock this page</button></header>
+    <div class="tabs" id="tabs" role="group" aria-label="Day"></div>
+    <div id="body"></div>
+  </div>
+</main>
+<script>
+const API = 'https://bwqryfzhduqhgcolzgnp.supabase.co/rest/v1/rpc/stats', PUB = 'sb_publishable_LZGEjucjm4L5ukr3fBnYcw_CAVv6UkC';      // public key: totals still need the private one
+const $ = s => document.querySelector(s), tests = new URLSearchParams(location.search).has('test');
+const store = { get() { try { return localStorage.getItem('maze-key'); } catch { return null; } }, set(v) { try { localStorage.setItem('maze-key', v); } catch {} } };
+let key = location.hash.slice(1) || store.get(), day = null, last = null, turn = 0;
+if (location.hash) history.replaceState(null, '', location.pathname + location.search);      // keep the key out of the address bar
+const QUIZ = { landmark: 'Recognised City Center', clue: 'Recognised Pritam Residency', bus: 'Knew the bus stops at City Center', river: 'Which river flows past Bharuch', sea: 'Where the Narmada ends', port: 'Old name: Barygaza', cargo: 'Ships came for cotton cloth' };
+const PLACE = { city: 'City Center', pritam: 'Pritam Residency', gacl: 'GACL Colony', central: 'Central Square', pallazzo: 'Solitaire Pallazzo' };
+const n = v => Number(v || 0).toLocaleString('en-IN'), pct = (a, b) => b ? Math.round((a || 0) / b * 100) : 0;
+const hour = h => `${h % 12 || 12} ${h < 12 ? 'am' : 'pm'}`;
+const row = (name, p, val) => `<div class="row"><span>${name}</span><div class="track" aria-hidden="true"><i style="width:${p}%"></i></div><b>${val}</b></div>`;
+const date = d => new Date(d + 'T12:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+function lock(msg = '') { $('#page').hidden = true; $('#lock').hidden = false; $('#err').textContent = msg; }
+async function load() {
+  const me = ++turn;
+  try {
+    const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: PUB }, body: JSON.stringify({ k: key, d: day, tests }) });
+    if (!r.ok) throw 0;
+    const s = await r.json(); if (me !== turn) return;
+    if (!s) { store.set(''); key = ''; last = null; return lock('That key is not right. Check it and try again.'); }
+    store.set(key); last = s; $('#lock').hidden = true; $('#page').hidden = false; draw(s);
+    $('#when').textContent = `${tests ? 'TEST DATA. ' : ''}Updated ${new Date(s.at).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })}. Refreshes by itself.`;
+  } catch {
+    if (me !== turn) return;
+    if (last) $('#when').textContent = 'No connection. Showing the last numbers, trying again soon.'; else lock('Could not reach the numbers. Check your internet and try again.');
+  }
+}
+function draw(s) {
+  const at = document.activeElement?.dataset?.f;
+  $('#tabs').innerHTML = `<button data-f="all" data-d="" aria-pressed="${!day}">All days</button>` + s.days.map(([d]) => `<button data-f="${d}" data-d="${d}" aria-pressed="${day === d}">${date(d)}</button>`).join('');
+  if (!s.people) {
+    $('#body').innerHTML = `<div class="card"><h2>No plays yet</h2><p class="sub" style="margin:4px 0 0">${s.opened ? `${n(s.opened)} ${s.opened === 1 ? 'person has' : 'people have'} opened the game.` : 'Numbers appear here as soon as someone scans the code and plays.'}</p></div>`;
+  } else {
+    const k = s.knew, order = h => (h + 19) % 24, hs = Object.keys(s.hours).map(Number), a = Math.min(18, ...hs.map(order)), b = Math.max(a + 5, ...hs.map(order));
+    const list = Array.from({ length: b - a + 1 }, (_, i) => (a + i + 5) % 24), top = Math.max(...Object.values(s.hours)), peak = hs.find(h => s.hours[h] === top);
+    const quiz = Object.entries(QUIZ).filter(([q]) => s.questions[q]).map(([q, name]) => [name, pct(s.questions[q][1], s.questions[q][0])]).sort((x, y) => y[1] - x[1]);
+    const known = Object.entries(PLACE).map(([p, name]) => [name, pct(k.by[p], k.n)]).sort((x, y) => y[1] - x[1]);
+    const mins = s.secs == null ? 'None yet' : s.secs < 60 ? `${s.secs} sec` : `${Math.floor(s.secs / 60)} min ${Math.round(s.secs % 60)} sec`;
+    $('#body').innerHTML = `<div class="grid tiles">
+      <div class="card tile"><p>People played</p><p class="big">${n(s.people)}</p><p class="sub">${n(s.opened)} opened the game</p></div>
+      <div class="card tile"><p>Finished</p><p class="big">${pct(s.finished, s.people)}%</p><p class="sub">${n(s.finished)} of ${n(s.people)} people</p></div>
+      <div class="card tile"><p>Rewards given</p><p class="big">${n(s.claimed)}</p><p class="sub">marked by stall staff</p></div>
+      <div class="card tile"><p>Playing now</p><p class="big">${n(s.now)}</p><p class="sub">in the last 5 minutes</p></div>
+    </div><div class="grid" style="margin-top:12px">
+      <section class="card half"><h2>Which buildings did people know were Bhumi’s?</h2><p class="sub">${k.n ? `First guess at the last stop, before the answer. ${n(k.all)} of ${n(k.n)} picked all five.` : 'Fills in when people reach the last stop.'}</p>${k.n ? known.map(([t, p]) => row(t, p, p + '%')).join('') : ''}</section>
+      <section class="card half"><h2>What people got right</h2><p class="sub">${quiz.length ? 'Each person’s first try only' : 'Fills in as people answer.'}</p>${quiz.map(([t, p]) => row(t, p, p + '%')).join('')}</section>
+      <section class="card wide"><h2>Busiest time: ${hour(peak)} to ${hour((peak + 1) % 24)}</h2><p class="sub">Games started in each hour</p>
+        <div class="cols">${list.map(h => `<button type="button" data-f="h${h}" data-h="${h}" aria-label="${hour(h)}: ${n(s.hours[h])} games">${h === peak ? n(top) : ''}<i style="height:${(s.hours[h] || 0) / top * 82}%"></i></button>`).join('')}</div>
+        <div class="hrs" aria-hidden="true">${list.map((h, i) => `<span>${i % Math.ceil(list.length / 6) ? '' : hour(h)}</span>`).join('')}</div><p class="tip" id="tip" aria-hidden="true"></p></section>
+      <section class="card wide"><h2>How far people get</h2><p class="sub">Out of ${n(s.games)} ${s.games === 1 ? 'game' : 'games'} started</p>${s.stops.map((v, i) => row(i < 6 ? `Answered stop ${i + 1}` : 'Answered the last stop', pct(v, s.games), n(v))).join('')}</section>
+      <section class="card wide"><h2 style="margin-bottom:14px">Good to know</h2><div class="facts">
+        <div><b>${mins}</b><span class="sub">usual time to finish</span></div>
+        <div><b>${n(s.again)}</b><span class="sub">${s.again === 1 ? 'person' : 'people'} played again</span></div>
+        <div><b>${pct(s.lang.gu, s.people)}%</b><span class="sub">played in Gujarati</span></div>
+        <div><b>${pct(s.dev.iphone, s.people)}%</b><span class="sub">use an iPhone or iPad</span></div></div></section>
+    </div>`;
+  }
+  $('#body').insertAdjacentHTML('beforeend', '<p class="note">One phone counts as one person. No names or phone numbers are collected. A day runs from 5 am to 5 am.</p>');
+  if (at) document.querySelector(`[data-f="${at}"]`)?.focus({ preventScroll: true });
+}
+const tip = e => { const h = e.target.closest?.('[data-h]')?.dataset.h; if (h != null && $('#tip')) $('#tip').textContent = `${hour(+h)} to ${hour((+h + 1) % 24)}: ${n(last.hours[h])} ${last.hours[h] === 1 ? 'game' : 'games'}`; };
+for (const ev of ['pointerover', 'focusin', 'click']) $('#body').addEventListener(ev, tip);
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { day = b.dataset.d || null; document.querySelectorAll('#tabs button').forEach(x => x.setAttribute('aria-pressed', x === b)); load(); } });
+$('#lock').addEventListener('submit', e => { e.preventDefault(); key = $('#key').value.trim().split('#').pop(); $('#key').value = ''; if (key) load(); });
+$('#out').addEventListener('click', () => { store.set(''); key = ''; last = null; turn++; $('#body').innerHTML = ''; lock(); });
+setInterval(() => { if (key && last && !document.hidden) load(); }, 30000);
+document.addEventListener('visibilitychange', () => { if (key && last && !document.hidden) load(); });
+key ? load() : lock();
+</script>
+</body>
+</html>

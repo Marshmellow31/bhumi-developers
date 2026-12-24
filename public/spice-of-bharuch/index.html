@@ -216,6 +216,14 @@ h1,h2,.count b,svg text{font-variant-numeric:lining-nums!important}
 .when{text-align:center;padding:min(12px,1.4vh) 16px 2px;font-size:14px;color:#4F453A}.when strong{color:#111}
 .count{text-align:center;padding:min(12px,1.4vh) 14px 10px;color:#4F453A}.count b{font:800 min(44px,5.8vh)/1 'Playfair Display',serif;color:#C9252B;margin-right:8px}
 .claim{border-radius:14px;background:#C9252B;color:#FFF8EA;padding:min(14px,1.7vh) 16px;text-align:center;font-size:17px;font-weight:500;line-height:1.35;text-wrap:balance}.claim b{font-weight:700;color:#FFD516}
+.claim{display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:center;text-align:left;padding:min(11px,1.4vh) 14px;font-size:16px}.claim svg{width:62px;height:62px;display:block;overflow:visible}
+.claim .ring{transform-origin:50px 50px;animation:sealspin 9s linear infinite}.claim .core{transform-origin:50px 50px;animation:sealbeat 1s ease-in-out infinite alternate}
+@keyframes sealspin{to{transform:rotate(360deg)}}@keyframes sealbeat{from{transform:scale(.86)}to{transform:scale(1.08)}}
+.clock{display:block;margin-top:3px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:#FFE9C9}
+.claim.took{background:#3F7A2A}.claim.took b{display:block;color:#FFF8EA;font-size:18px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pair .btn{width:100%;padding-left:8px;padding-right:8px}
+#staff{position:relative;overflow:hidden;min-height:50px;padding:5px 8px;border-radius:14px;border:1.5px solid #7A5535;background:#F0E6D0;color:#111;font-size:13px;line-height:1.25;font-weight:600;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#staff i{position:absolute;inset:0;background:#9CC47E;transform:scaleX(0);transform-origin:0 50%;transition:transform .2s}#staff.hold i{transform:scaleX(1);transition:transform 1.5s linear}#staff span{position:relative;display:block}#staff:focus-visible{outline:3px solid #7A5535;outline-offset:2px}
 .rw{text-align:center;padding:min(11px,1.3vh) 16px 2px}.rw h2{font:600 min(20px,2.8vh)/1.3 'Playfair Display',serif}.rw p{font-size:13px;color:#4F453A;margin-top:3px}
 .names{display:none}
 @media (max-height:720px){.tags{display:none}.names{display:block}.slim .strip,.slim .tear{display:none}.slim .body{padding-top:10px}}
@@ -270,31 +278,35 @@ const PLACES = {
 const STOPS = 7;
 const UI = {
   pass: ['TASTING PASS', 'ટેસ્ટિંગ પાસ'], when: ['<strong>25–27 December 2026</strong><br>Dudhdhara Dairy Ground, Bharuch', '<strong>25–27 ડિસેમ્બર 2026</strong><br>દૂધધારા ડેરી ગ્રાઉન્ડ, ભરૂચ'],
-  start: ['Start the maze', 'રમત શરૂ કરો'], lock: ['Lock it in', 'જવાબ પાક્કો'], next: ['Walk to the next stall', 'આગલા સ્ટોલ પર ચાલો'],
+  start: ['Start the maze', 'રમત શરૂ કરો'], priv: ['We count plays, never names', 'અમે ફક્ત રમતો ગણીએ છીએ, નામ નહીં'], lock: ['Lock it in', 'જવાબ પાક્કો'], next: ['Walk to the next stall', 'આગલા સ્ટોલ પર ચાલો'],
   yes: ['YOU GOT IT', 'સાચો જવાબ'], no: ['NOW YOU KNOW', 'હવે તમે જાણો છો'],
   built: ['Built by', 'બનાવનાર'], project: ['A project by', 'પ્રોજેક્ટ'],
   rera: ['Under construction. Artist’s drawing. RERA number to be added.', 'બાંધકામ ચાલુ છે. કલ્પનાચિત્ર. RERA નંબર ઉમેરાશે.'],
   secret: ['<b>Who built it?</b>The answer is at the last stop', '<b>કોણે બનાવ્યું?</b>જવાબ છેલ્લા સ્ટોપ પર મળશે'],
   oops: ['Missed! Try again', 'ચૂકી ગયા! ફરી કરો'], laugh: ['MWAHAHA!', 'હા હા હા!'], perfect: ['Perfect!', 'પરફેક્ટ!'], nice: ['Nice!', 'સરસ!'],
-  first: [['First bowl filled', 'Fill all eight and watch Bharuch rise'], ['પહેલી વાટકી ભરાઈ', 'આઠ વાટકી ભરો અને ભરૂચને ઊભું થતું જુઓ']],
+  first: [['First bowl filled', 'Fill all seven and watch Bharuch rise'], ['પહેલી વાટકી ભરાઈ', 'સાત વાટકી ભરો અને ભરૂચને ઊભું થતું જુઓ']],
   full: ['PLATE FULL', 'થાળી ભરાઈ ગઈ'],
   line: [['A perfect plate', 'You know your city', 'Now you know your city'], ['પરફેક્ટ થાળી', 'તમે તમારા શહેરને જાણો છો', 'હવે તમે શહેરને જાણો છો']],
   names: ['City Center, Pritam Residency, GACL Colony, Central Square and Solitaire Pallazzo', 'સિટી સેન્ટર, પ્રીતમ રેસિડેન્સી, GACL કોલોની, સેન્ટ્રલ સ્ક્વેર અને સોલિટેર પલાઝો'],
   reward: ['Go to the <b>Bhumi Developers stall</b> to claim your reward', 'તમારું ઇનામ મેળવવા <b>ભૂમિ ડેવલપર્સના સ્ટોલ</b> પર જાઓ'],
   again: ['Play again', 'ફરી રમો'],
+  staff: ['Stall staff only:<br>hold to mark claimed', 'ફક્ત સ્ટોલ સ્ટાફ:<br>આપ્યા પછી દબાવી રાખો'],
+  took: ['Reward claimed', 'ઇનામ અપાઈ ગયું'],
   soon: ['Central Square and Solitaire Pallazzo are under construction. RERA numbers to be added.', 'સેન્ટ્રલ સ્ક્વેર અને સોલિટેર પલાઝોનું બાંધકામ ચાલુ છે. RERA નંબર ઉમેરાશે.']
 };
 // The route is drawn before the first question, so no answer changes it. Bharuch and Bhumi take turns:
-// river, Bhumi, Bharuch, Bhumi, Bharuch, Bhumi, then the reveal = 3 about Bharuch, 4 about Bhumi.
-const CITY = ['landmark', 'bus'], BHUMI = ['clue', 'sides', 'size', 'homes', 'lift'], TOWN = ['bridge', 'sing', 'port'];
-const memo = () => { try { return JSON.parse(localStorage.getItem('maze-seen')) || []; } catch { return []; } };
+// Bharuch, Bhumi, Bharuch, Bhumi, Bharuch, Bhumi, then the reveal = 3 about Bharuch, 4 about Bhumi.
+const CITY = ['landmark', 'bus'], BHUMI = ['clue', 'sides', 'size', 'homes', 'lift'], TOWN = [['river', 'sea'], ['port', 'cargo'], ['bridge'], ['sing']];
+const memo = () => { try { const m = JSON.parse(localStorage.getItem('maze-seen')) || []; return typeof m[0] === 'string' ? [m] : m; } catch { return []; } };
 const shuffle = a => { const o = [...a]; for (let i = o.length; i > 1;) { const j = Math.floor(Math.random() * i--); [o[i], o[j]] = [o[j], o[i]]; } return o; };
-function route() {
-  const old = memo(), draw = (a, n) => shuffle(a).sort((x, y) => old.includes(x) - old.includes(y)).slice(0, n);      // what this phone has not just played comes first
-  const city = draw(CITY, 1)[0], b = shuffle([city, ...draw(BHUMI, 2)]), t = shuffle(draw(TOWN, 2)), i = b.indexOf('size'), j = b.indexOf(city);
+function route() {      // what this phone played longest ago, or never, comes first
+  const old = memo(), ago = x => { const i = old.findIndex(p => p.includes(x)); return i < 0 ? 99 : i; }, draw = (a, n, f = ago) => shuffle(a).sort((x, y) => f(y) - f(x)).slice(0, n);
+  const city = draw(CITY, 1)[0], b = shuffle([city, ...draw(BHUMI, 2)]), t = shuffle(draw(TOWN, 3, g => Math.min(...g.map(ago))).map(g => draw(g, 1)[0])), i = b.indexOf('size'), j = b.indexOf(city);
   if (i >= 0 && i < j) [b[i], b[j]] = [b[j], b[i]];                       // the pitches question names City Center, so it comes after it
-  return ['river', b[0], t[0], b[1], t[1], b[2], 'who'];
+  const pair = TOWN.find(g => g.includes(old[0]?.[0])); if (pair?.includes(t[0])) t.push(t.shift());      // never open two games in a row the same way
+  return [t[0], b[0], t[1], b[1], t[2], b[2], 'who'];
 }
+const remember = p => { try { localStorage.setItem('maze-seen', JSON.stringify([p, ...memo()].slice(0, 4))); } catch {} };
 const Q = {
   bridge: { scene: 'bridge', pride: ['<b>1.4 km across the Narmada</b>Bharuch to Ankleshwar', '<b>નર્મદા પર 1.4 કિમી લાંબો</b>ભરૂચથી અંકલેશ્વર'], act: 'bridge', tip: ['Swipe across the bridge, end to end', 'બ્રિજ પર એક છેડેથી બીજા છેડે સ્વાઇપ કરો'], place: 'bridge', q: ['Bharuch’s most famous bridge has lost its shine. Polish it!', 'ભરૂચના સૌથી જાણીતા બ્રિજની ચમક ગઈ! એને ચમકાવો'],
     goal: 6, tally: ['Spans shining', 'ચમકતા ભાગ'], go: ['Polish it', 'ચમકાવો'], a: [{ ok: 1 }],
@@ -308,9 +320,15 @@ const Q = {
   port: { scene: 'port', pride: ['<b>A port the world knew</b>Right here on the Narmada', '<b>દુનિયા જાણતી એ બંદર</b>અહીં જ, નર્મદાને કાંઠે'], place: 'port', q: ['2,000 years ago, what did Greek sailors call Bharuch?', '2,000 વર્ષ પહેલાં ગ્રીક ખલાસીઓ ભરૂચને શું કહેતા?'],
     a: [{ t: ['Barygaza', 'બેરીગાઝા'], ok: 1 }, { t: ['Bharuchopolis', 'ભરૂચોપોલિસ'] }],
     is: ['It was Barygaza!', 'બેરીગાઝા!'], fact: ['Ships sailed here all the way from Egypt, and went home full of our cotton.', 'છેક ઇજિપ્તથી વહાણો અહીં આવતાં અને આપણું સુતરાઉ કાપડ લઈ જતાં.'] },
-  river: { scene: 'river', pride: ['<b>Bharuch’s own river</b>It meets the sea just past the city', '<b>ભરૂચની પોતાની નદી</b>શહેરથી થોડે આગળ દરિયાને મળે છે'], q: ['Easy one first! Which river flows past Bharuch?', 'પહેલો સવાલ સહેલો! ભરૂચ પાસેથી કઈ નદી વહે છે?'],
+  river: { scene: 'river', pride: ['<b>Bharuch’s own river</b>It meets the sea just past the city', '<b>ભરૂચની પોતાની નદી</b>શહેરથી થોડે આગળ દરિયાને મળે છે'], q: ['Which river flows past Bharuch?', 'ભરૂચ પાસેથી કઈ નદી વહે છે?'],
     a: [{ t: ['Narmada', 'નર્મદા'], ok: 1 }, { t: ['Tapi', 'તાપી'] }],
     is: ['It’s the Narmada!', 'આ છે નર્મદા!'], fact: ['One of the few big rivers in India that flow west.', 'ભારતની બહુ ઓછી મોટી નદીઓ પશ્ચિમ તરફ વહે છે. નર્મદા એમાંની એક.'] },
+  sea: { scene: 'river', pride: ['<b>Bharuch’s own river</b>The city grew up on its bank', '<b>ભરૂચની પોતાની નદી</b>શહેર એના કાંઠે જ વસ્યું'], q: ['After Bharuch, where does the Narmada end up?', 'ભરૂચ પછી નર્મદા ક્યાં જઈને મળે છે?'],
+    a: [{ t: ['Arabian Sea', 'અરબી સમુદ્ર'], ok: 1 }, { t: ['Bay of Bengal', 'બંગાળની ખાડી'] }],
+    is: ['The Arabian Sea!', 'અરબી સમુદ્રમાં!'], fact: ['By then it has travelled about 1,300 km, all the way from Amarkantak.', 'ત્યાં સુધીમાં એ છેક અમરકંટકથી લગભગ 1,300 કિમી વહી ચૂકી હોય છે.'] },
+  cargo: { scene: 'port', pride: ['<b>A port the world knew</b>Right here on the Narmada', '<b>દુનિયા જાણતી એ બંદર</b>અહીં જ, નર્મદાને કાંઠે'], place: 'port', q: ['2,000 years ago, what did ships come to Bharuch to buy?', '2,000 વર્ષ પહેલાં વહાણો ભરૂચથી શું ખરીદવા આવતાં?'],
+    a: [{ t: ['Cotton cloth', 'સુતરાઉ કાપડ'], ok: 1 }, { t: ['Potatoes', 'બટાકા'] }],
+    is: ['Our cotton cloth!', 'આપણું સુતરાઉ કાપડ!'], fact: ['Traders sailed here from as far as Egypt for it. Potatoes came to India much later.', 'એના માટે વેપારીઓ છેક ઇજિપ્તથી આવતા. બટાકા તો ભારતમાં ઘણા પછી આવ્યા.'] },
   landmark: { scene: 'city', place: 'city', q: ['Shops, movies and food under one roof. Where are you?', 'ખરીદી, ફિલ્મ અને ખાવાનું, બધું એક છત નીચે. તમે ક્યાં છો?'],
     a: [{ t: ['City Center', 'સિટી સેન્ટર'], ok: 1 }, { t: ['Railway Station', 'રેલવે સ્ટેશન'] }],
     is: ['It’s City Center!', 'આ છે સિટી સેન્ટર!'], fact: ['You’ve walked past it on Station Road. But do you know who built it?', 'સ્ટેશન રોડ પર તમે એને જોયું જ છે. પણ કોણે બનાવ્યું, ખબર છે?'] },
@@ -524,6 +542,7 @@ const ACT = {
     tap(k) { const e = $(`.pick[data-t="${k}"]`, current); if (!e) return; e.classList.toggle('on'); sfx('pick'); tally($$('.pick.on', current).length); $('#act').disabled = !A.n; },
     async btn() {
       if (!A.n) return; const a = A, all = A.n === 5; A.lockd = true; $('#act').disabled = true; busy = true;
+      count.picks($$('.pick.on', current).map(e => e.dataset.t));
       for (const e of $$('.pick:not(.on)', current)) { await sleep(260); e.classList.add('on'); sfx('pop', 5); shout('+1', ...mid(e)); }
       boom(app.offsetWidth / 2, app.offsetHeight * .34, 20, 1.15); busy = false; if (A === a) { A.n = a.n; endAct(all, 700); }
     }
@@ -538,10 +557,42 @@ app.addEventListener('pointerdown', e => {
 });
 addEventListener('pointermove', e => { if (!ptr || e.pointerId !== ptr.id || !A?.live || busy) return; const f = ACT[A.k].drag; if (f) { f.call(ACT[A.k], e.clientX - ptr.x, e, e.timeStamp - ptr.t); ptr.x = e.clientX; ptr.t = e.timeStamp; } });
 for (const n of ['pointerup', 'pointercancel']) addEventListener(n, e => { if (!ptr || e.pointerId !== ptr.id) return; const q = ptr; ptr = null; if (!A?.live || busy) return; const a = ACT[A.k]; if (!a.drag) return; if (n === 'pointerup' && Math.abs(q.x - q.x0) < 6 && a.tap) a.tap(q.el.dataset.t, q.el, e); else a.drop?.(); });
+// ---------------------------------------------------------------- anonymous play counts: a random id, never a name or number
+// a game is kept on the phone until the server has it, so a weak festival signal loses nothing; no failure here can touch the game
+const count = (() => {
+  const URL = 'https://bwqryfzhduqhgcolzgnp.supabase.co/rest/v1/rpc/track', KEY = 'sb_publishable_LZGEjucjm4L5ukr3fBnYcw_CAVv6UkC';      // public key: it can only add a play
+  const get = k => { try { return localStorage.getItem(k); } catch { return null; } }, put = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+  const test = get('maze-test') === '1', on = test || /(^|\.)bhumidevelopers\.co\.in$/.test(location.hostname);
+  const uid = () => { const b = crypto.getRandomValues(new Uint8Array(16)); b[6] = b[6] & 15 | 64; b[8] = b[8] & 63 | 128; return [...b].map((x, i) => ([4, 6, 8, 10].includes(i) ? '-' : '') + x.toString(16).padStart(2, '0')).join(''); };
+  let phone, out = new Map(), cur, timer = 0; const flying = new Set(), safe = f => (...a) => { if (on) try { f(...a); } catch {} };
+  const dev = /android/i.test(navigator.userAgent) ? 'android' : /iphone|ipad|ipod/i.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1 ? 'iphone' : 'other';
+  const save = () => { out = new Map([...out].slice(-12)); put('maze-out', JSON.stringify([...out])); };
+  const later = () => { clearTimeout(timer); timer = setTimeout(flush, 15000); };
+  const flush = safe(() => {
+    for (const r of out.values()) {
+      if (flying.has(r.g)) continue; flying.add(r.g);
+      const v = r.v, t = Date.now(), e = { g: r.g, p: r.p, l: r.l, d: dev, s: r.s, ...(r.w && { w: r.w }), ...(test && { t: 1 }) }; for (const k of 'obfc') if (r[k]) e[k] = t - r[k];
+      const c = new AbortController(), stop = setTimeout(() => c.abort(), 12000);
+      fetch(URL, { method: 'POST', keepalive: true, signal: c.signal, headers: { 'Content-Type': 'application/json', apikey: KEY }, body: JSON.stringify({ e }) }).then(x => {
+        flying.delete(r.g); if (x.status >= 500 || x.status === 429) return later();
+        if (out.get(r.g)?.v === v) { out.delete(r.g); save(); } else flush();
+      }).catch(() => { flying.delete(r.g); later(); }).finally(() => clearTimeout(stop));
+    }
+  });
+  const push = () => { cur.v++; cur.l = ['en', 'gu'][L]; out.set(cur.g, { ...cur, s: [...cur.s] }); save(); flush(); };
+  const make = () => { cur = { g: uid(), p: phone, v: 0, s: [], o: Date.now() }; };
+  safe(() => { phone = get('maze-phone'); if (!phone) put('maze-phone', phone = uid()); try { out = new Map(JSON.parse(get('maze-out')) || []); } catch {} make(); push(); addEventListener('online', flush); addEventListener('pagehide', flush); })();
+  return {
+    start: safe(() => { if (cur.b) make(); cur.b = Date.now(); push(); }),
+    step: safe((q, ok) => { if (!cur.b) return; cur.s.push([q, ok ? 1 : 0, Date.now() - S.t0]); push(); }),
+    picks: safe(w => { cur.w = w; }),
+    mark: safe(k => { if (!cur.b || cur[k]) return; cur[k] = Date.now(); push(); })
+  };
+})();
 // ---------------------------------------------------------------- flow
 function prep(id) {
   const q = Q[id], p = $('#s-' + q.scene);
-  p.classList.remove('open', 'done'); p.classList.toggle('s-all', id === 'who'); S.at = id;
+  p.classList.remove('open', 'done'); p.classList.toggle('s-all', id === 'who'); S.at = id; S.t0 = Date.now();
   const me = $('.me', p); if (me) me.style.transform = '';
   setTray(qCard(id)); say(tr(q.q)); startAct(id, p); return p;
 }
@@ -556,7 +607,7 @@ function startCard() {
   tray.innerHTML = ''; tray.append($('#ticker').content.cloneNode(true));
   tray.insertAdjacentHTML('beforeend', `<div class="in" style="padding-top:min(12px,1.4vh)"><div class="card slim"><div class="strip"><span>${tr(UI.pass)}</span>${pips(0, 1)}</div><div class="when">${tr(UI.when)}</div>${tear}<div class="body">
     <div class="lang" role="group" aria-label="Language / ભાષા">${['English', 'ગુજરાતી'].map((n, i) => `<button type="button" data-l="${i}" lang="${['en', 'gu'][i]}" aria-pressed="${i === L}">${n}</button>`).join('')}</div>
-    <button class="btn go" id="start">${tr(UI.start)}</button></div></div></div>`);
+    <button class="btn go" id="start">${tr(UI.start)}</button><p class="note">${tr(UI.priv)}</p></div></div></div>`);
 }
 function home() {
   startAct('river', $('#s-start')); S = fresh(); askh.classList.add('off'); app.classList.add('at-start'); sky.classList.remove('done');
@@ -591,8 +642,8 @@ async function walk(place, to) {
   await Promise.all([move(from, 'translateX(0)', 'translateX(-100%)', 700), move(sky, 'translateX(100%)', 'translateX(0)', 700)]);
   from.hidden = true; current = sky; sky.classList.remove('moving');
   // fill a bowl, raise a building
-  S.n++; if (first) try { localStorage.setItem('maze-seen', JSON.stringify(S.plan)); } catch {}
-  const k = first ? null : raise(place); if (!to) [...NEXT, 'bridge'].forEach(x => S.built.includes(x) || S.built.push(x)); paintSky(); sfx('bowl', S.n); if (k && !['sing', 'port'].includes(k)) sfx('rise');
+  S.n++;
+  const k = first && !place ? null : raise(place); if (!to) [...NEXT, 'bridge'].forEach(x => S.built.includes(x) || S.built.push(x)); paintSky(); sfx('bowl', S.n); if (k && !['sing', 'port'].includes(k)) sfx('rise');
   const [a, b] = tr(k ? PLACES[k] : UI.first);
   cap.innerHTML = `<b>${a}</b><span>${to ? b : b.replace('?', L ? 'ભૂમિ' : 'Bhumi')}</span>`;
   if (!to) return finale();
@@ -695,13 +746,34 @@ async function doom(place, to) {
   tween(620, u => { const e = io(u); lids[0].style.transform = `translateY(${-103 * e}%)`; lids[1].style.transform = `translateY(${103 * e}%)`; }).then(() => { dw.hidden = true; dw.classList.remove('part'); app.classList.remove('evil'); $('#doom-s').style.visibility = ''; });
   await sleep(260); await move(tray, 'translateY(105%)', 'translateY(0)', 480, 'cubic-bezier(.2,.9,.3,1)'); focusOn('#qh');
 }
+// one reward a day on this phone. The festival day turns over at 5 am, so a late evening still counts as the same day
+let took = 0; try { took = +localStorage.getItem('maze-claimed') || 0; } catch {}
+const day = t => new Date(t - 5 * 36e5).toDateString(), claimed = () => took && day(took) === day(Date.now());
+const stamp = (t, sec) => new Date(t).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', ...(sec ? { second: '2-digit' } : {}) });
+const SEAL = `<svg viewBox="0 0 100 100" aria-hidden="true"><g class="ring"><path d="${Array.from({ length: 48 }, (_, i) => { const a = i * Math.PI / 24, r = i % 2 ? 45 : 50; return `${i ? 'L' : 'M'}${(50 + Math.cos(a) * r).toFixed(1)} ${(50 + Math.sin(a) * r).toFixed(1)}`; }).join('')}Z" fill="#FFD516"/><circle cx="50" cy="50" r="41" fill="#111"/><path id="sealp" d="M50 50m-31 0a31 31 0 1 1 62 0a31 31 0 1 1 -62 0" fill="none"/><text font-size="11.5" font-weight="700" fill="#FFF8EA" font-family="Inter,sans-serif"><textPath href="#sealp" textLength="190">SPICE OF BHARUCH 6.0 ★ </textPath></text></g><g class="core"><circle cx="50" cy="50" r="23" fill="#C9252B"/><path d="M50 34l4.700 10.500 11.400 1.200-8.500 7.700 2.400 11.300L50 58.900l-10 5.800 2.400-11.300-8.500-7.700 11.400-1.200Z" fill="#FFD516"/></g></svg>`;
+const TICK = `<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#FFF8EA"/><path d="M28 52l15 15 30-33" fill="none" stroke="#3F7A2A" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const claimBox = () => claimed() ? `<div class="claim took" role="status">${TICK}<div><b>${tr(UI.took)}</b><span class="clock">${stamp(took)}</span></div></div>` : `<div class="claim">${SEAL}<div>${tr(UI.reward)}<span class="clock" id="clock" aria-hidden="true">${stamp(Date.now(), 1)}</span></div></div>`;
+const endBtns = () => { const a = `<button class="btn go" id="again">${tr(UI.again)}</button>`; return claimed() ? a : `<div class="pair">${a}<button type="button" id="staff"><i></i><span>${tr(UI.staff)}</span></button></div>`; };
+setInterval(() => { const c = $('#clock'); if (c) c.textContent = stamp(Date.now(), 1); }, 250);
+let holdT = 0; const holdOff = () => { clearTimeout(holdT); holdT = 0; $('#staff')?.classList.remove('hold'); };
+const holdOn = () => {
+  if (holdT || busy) return; $('#staff').classList.add('hold'); sfx('pick');
+  holdT = setTimeout(() => { holdOff(); took = Date.now(); count.mark('c'); try { localStorage.setItem('maze-claimed', took); } catch {} $('.claim').outerHTML = claimBox(); $('.pair').outerHTML = endBtns(); sfx('yes'); if (!calm) boom(app.offsetWidth / 2, app.offsetHeight * .6, 12); $('#again').focus({ preventScroll: true }); }, 1500);
+};
+tray.addEventListener('pointerdown', e => { if (e.target.closest('#staff') && e.button === 0) holdOn(); });
+for (const n of ['pointerup', 'pointercancel', 'blur']) addEventListener(n, holdOff);
+tray.addEventListener('pointerout', e => { const b = e.target.closest('#staff'); if (b && !b.contains(e.relatedTarget)) holdOff(); });
+tray.addEventListener('contextmenu', e => { if (e.target.closest('#staff')) e.preventDefault(); });
+tray.addEventListener('keydown', e => { if (e.target.id === 'staff' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); if (!e.repeat) holdOn(); } });
+tray.addEventListener('keyup', e => { if (e.target.id === 'staff') holdOff(); });
 async function finale() {
+  count.mark('f');
   await sleep(1500);
   hero.classList.remove('on');
   const line = tr(UI.line)[S.right === S.asked ? 0 : S.right > S.asked / 2 ? 1 : 2];
   tray.style.visibility = 'hidden'; tray.style.transform = 'none';
   setTray(`<div class="card slim"><div class="strip"><span>${tr(UI.full)}</span>${pips(STOPS)}</div><div class="rw"><h2>${line}: ${L ? `${S.asked}માંથી ${S.right} સાચા` : `${S.right} of ${S.asked} right`}</h2><p class="names">${tr(UI.names)}</p></div>${tear}
-    <div class="body"><div class="claim">${tr(UI.reward)}</div><button class="btn go" id="again">${tr(UI.again)}</button><p class="note">${tr(UI.soon)}</p></div></div>`);
+    <div class="body">${claimBox()}${endBtns()}<p class="note">${tr(UI.soon)}</p></div></div>`);
   sky.classList.add('done'); fit(sky);
   tray.style.visibility = ''; await move(tray, 'translateY(105%)', 'translateY(0)', 700, 'cubic-bezier(.2,.9,.3,1)');
   sfx('finale'); S.at = 'end'; focusOn('.fin h1'); for (let i = 0; i < 4 && S.at === 'end'; i++) { boom(app.offsetWidth * (.2 + .2 * i), app.offsetHeight * .4, 9, 1.1); await sleep(420); }
@@ -717,7 +789,7 @@ async function lock() {
   await sleep(700); await verdict(!!a.ok);
 }
 async function verdict(ok, n = 0) {
-  const q = Q[S.at]; S.asked++; if (ok) S.right++; S.to = S.plan[S.n + 1];
+  const q = Q[S.at]; S.asked++; if (ok) S.right++; count.step(S.at, ok); S.to = S.plan[S.n + 1];
   const v = $('#verdict'); v.classList.toggle('yes', ok); $('span', v).textContent = ok ? tr(UI.yes) : tr(UI.no);
   askh.classList.add('off'); sleep(230).then(() => { say(tr(q.is).replace('{n}', n), 1); askh.classList.remove('off'); fit(current); });
   current.classList.add('open'); $('#flip').classList.add('over'); sfx('flip'); if (ok) sfx('yes');
@@ -732,7 +804,7 @@ app.addEventListener('click', e => {
   const id = e.target.closest('button')?.id, l = e.target.closest('[data-l]')?.dataset.l;
   if (l && !busy) { speak(+l); paintMute(); sfx('pick'); startCard(); top(); fit(current); $(`[data-l="${l}"]`).focus({ preventScroll: true }); }
   if (id === 'start' && !busy) sfx('start'); if ((id === 'next' || id === 'again') && !busy) sfx('tap');
-  if (id === 'start') once(async () => { await wipeTo(() => enter('river')); focusOn('#qh'); });
+  if (id === 'start') once(async () => { remember(S.plan); count.start(); await wipeTo(() => enter(S.plan[0])); focusOn('#qh'); });
   if (id === 'again') once(() => wipeTo(home));
   if (id === 'next') once(() => { const q = Q[S.at]; return !calm && !S.doom && $('.doom-slot', current) ? doom(q.place, S.to) : walk(q.place, S.to); });
   if (id === 'act' && !busy && A?.live) { current.classList.add('used'); ACT[A.k].btn(); }
@@ -742,8 +814,8 @@ document.fonts?.ready.then(() => { top(); if (!busy && current) fit(current); })
 $$('.logos img').forEach(i => i.addEventListener('load', () => { top(); if (!busy && current) fit(current); }));
 /*PAGES*/ // ---- a page menu for whoever is reviewing the game; never shown on the public website
 if (!/(^|\.)bhumidevelopers\.co\.in$/.test(location.hostname)) {
-  const LIST = [['home', 'Start and Thor'], ['river', 'Which river'], ['landmark', 'City Center'], ['clue', 'Pritam Residency'], ['sides', 'Central Square'], ['size', 'Football pitches'], ['homes', 'Light the homes'], ['bridge', 'Golden Bridge'], ['lift', 'Lift ride'], ['bus', 'City bus'], ['sing', 'Khari sing'], ['port', 'Barygaza'], ['who', 'Which are Bhumi'], ['end', 'Final screen'], ['swing', 'Hero swing'], ['doom', 'Doom transition']];
-  const AT = { river: 0, landmark: 1, clue: 1, sides: 2, size: 2, homes: 2, bridge: 3, lift: 4, bus: 4, sing: 5, port: 5, who: 6, end: 6, swing: 2, doom: 1 }, el = document.createElement('details'); el.id = 'pages';
+  const LIST = [['home', 'Start and Thor'], ['river', 'Which river'], ['sea', 'Narmada to the sea'], ['landmark', 'City Center'], ['clue', 'Pritam Residency'], ['sides', 'Central Square'], ['size', 'Football pitches'], ['homes', 'Light the homes'], ['bridge', 'Golden Bridge'], ['lift', 'Lift ride'], ['bus', 'City bus'], ['sing', 'Khari sing'], ['port', 'Barygaza'], ['cargo', 'Old port trade'], ['who', 'Which are Bhumi'], ['end', 'Final screen'], ['swing', 'Hero swing'], ['doom', 'Doom transition']];
+  const AT = { river: 0, sea: 0, cargo: 5, landmark: 1, clue: 1, sides: 2, size: 2, homes: 2, bridge: 3, lift: 4, bus: 4, sing: 5, port: 5, who: 6, end: 6, swing: 2, doom: 1 }, el = document.createElement('details'); el.id = 'pages';
   el.innerHTML = `<summary>Pages</summary><div>${LIST.map(([k, n]) => `<button type="button" data-go="${k}"${k === 'doom' || k === 'swing' ? ' class="hot"' : ''}>${n}</button>`).join('')}</div>`; app.append(el);
   let turnId = 0;
   el.addEventListener('click', async e => {
@@ -755,7 +827,7 @@ if (!/(^|\.)bhumidevelopers\.co\.in$/.test(location.hostname)) {
       { const g = { swing: 'sides', doom: 'landmark', end: 'who' }[k] || k, i = S.plan.indexOf(g); if (i >= 0) [S.plan[i], S.plan[n]] = [S.plan[n], S.plan[i]]; else S.plan[n] = g; }
       if (S.n >= 3) S.doom = 1; if (k === 'bus') S.doom = 0; paintSky();
       const page = { end: 'who', swing: 'sides', doom: 'landmark' }[k] || k; enter(page);
-      if (k === 'end') { S.asked = S.right = 8; await walk('central', null); } else if (k === 'swing') await walk('central', 'bridge'); else if (k === 'doom') { await sleep(450); await doom('city', 'sides'); }
+      if (k === 'end') { S.asked = S.right = STOPS; await walk('central', null); } else if (k === 'swing') await walk('central', 'bridge'); else if (k === 'doom') { await sleep(450); await doom('city', 'sides'); }
     });
   });
 }

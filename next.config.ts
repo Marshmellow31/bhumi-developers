@@ -61,6 +61,8 @@ const nextConfig: NextConfig = {
       { source: "/spice-of-bharuch", destination: "/spice-of-bharuch/index.html" },
       // 3D walkthrough of Solitaire Pallazzo (static page, built outside this repo)
       { source: "/solitaire-3d", destination: "/solitaire-3d/index.html" },
+      // Private numbers for the game; opens only with the private key
+      { source: "/spice-analytics", destination: "/spice-analytics/index.html" },
     ];
   },
   async redirects() {
