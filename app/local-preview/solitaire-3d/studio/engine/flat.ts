@@ -81,7 +81,7 @@ export const ROOMS: RoomDef[] = [
 
 /** Teleport / tour stops in flat-local metres (eye height 1.6 m). */
 export const STOPS = [
-  { id: "foyer", label: "Foyer", pos: [10.9, 1.6, 6.45], look: [8.2, 1.45, 3.2] },
+  { id: "foyer", label: "Foyer", pos: [9.42, 1.6, 6.36], look: [8.45, 1.45, 2.7] },
   { id: "living", label: "Living room", pos: [9.35, 1.6, 5.25], look: [6.6, 1.25, 1.7] },
   { id: "balcony", label: "Balcony view", pos: [8.2, 1.6, 0.25], look: [8.2, 0.6, -14] },
   { id: "kitchen", label: "Kitchen & dining", pos: [6.15, 1.6, 3.55], look: [3.7, 1.15, 6.6] },

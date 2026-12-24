@@ -70,7 +70,7 @@ export default function SolitairePreviewPage() {
             </a>
             <div className="mt-3 flex gap-4 text-sm">
               <a className="underline-offset-4 hover:underline" href="/local-preview/solitaire/typical-floor-plan.png" target="_blank">Full site sheet (PNG)</a>
-              <a className="underline-offset-4 hover:underline" href="/local-preview/solitaire/typical-floor-plan.pdf" target="_blank">Original PDF</a>
+              <a className="underline-offset-4 hover:underline" href="/documents/solitaire-pallazzo-typical-floor-plan.pdf" target="_blank">Original PDF</a>
             </div>
           </div>
           <div>

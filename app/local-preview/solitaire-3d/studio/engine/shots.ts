@@ -38,7 +38,7 @@ export const SHOTS: Shot[] = [
   {
     id: "arrival", label: "Arrival · foyer to living", space: "interior", tod: "golden",
     keys: interior([
-      { t: 0, p: [10.55, 1.6, 6.45], l: [8.9, 1.5, 4.2], fov: 58 },
+      { t: 0, p: [9.58, 1.6, 6.48], l: [8.9, 1.5, 4.2], fov: 58 },
       { t: 1.8, p: [9.45, 1.6, 6.1], l: [8.3, 1.45, 3.6] },
       { t: 4.2, p: [9.25, 1.6, 5.0], l: [7.7, 1.35, 2.2] },
       { t: 7, p: [8.85, 1.58, 3.7], l: [7.9, 1.25, 0.2] },
