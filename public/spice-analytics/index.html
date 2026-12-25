@@ -68,7 +68,7 @@ const $ = s => document.querySelector(s), tests = new URLSearchParams(location.s
 const store = { get() { try { return localStorage.getItem('maze-key'); } catch { return null; } }, set(v) { try { localStorage.setItem('maze-key', v); } catch {} } };
 let key = location.hash.slice(1) || store.get(), day = null, last = null, turn = 0;
 if (location.hash) history.replaceState(null, '', location.pathname + location.search);      // keep the key out of the address bar
-const QUIZ = { landmark: 'Recognised City Center', clue: 'Recognised Pritam Residency', bus: 'Knew the bus stops at City Center', river: 'Which river flows past Bharuch', sea: 'Where the Narmada ends', port: 'Old name: Barygaza', cargo: 'Ships came for cotton cloth' };
+const QUIZ = { landmark: 'Recognised City Center', clue: 'Recognised Pritam Residency', bus: 'Knew the mall and bus port are one place', river: 'Which river flows past Bharuch', sea: 'Where the Narmada ends', port: 'Old name: Barygaza', cargo: 'Ships came for cotton cloth' };
 const PLACE = { city: 'City Center', pritam: 'Pritam Residency', gacl: 'GACL Colony', central: 'Central Square', pallazzo: 'Solitaire Pallazzo' };
 const n = v => Number(v || 0).toLocaleString('en-IN'), pct = (a, b) => b ? Math.round((a || 0) / b * 100) : 0;
 const hour = h => `${h % 12 || 12} ${h < 12 ? 'am' : 'pm'}`;
