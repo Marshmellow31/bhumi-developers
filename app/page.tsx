@@ -6,7 +6,12 @@ import SustainabilitySection from "@/components/home/SustainabilitySection";
 import CTABanner from "@/components/home/CTABanner";
 import FaqSection from "@/components/ui/FaqSection";
 import { homeFaqs, buildFaqJsonLd } from "@/data/faqs";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, SITE_NAME } from "@/lib/site";
+
+// A page's `openGraph` replaces the layout's, so the share image has to be set here too.
+const shareImages = [
+  { url: "/og/default.jpg", width: 1200, height: 630, alt: "Bhumi Developers, builders in Bharuch, Gujarat" },
+];
 
 export const metadata: Metadata = {
   title: "Bhumi Developers | Premium Real Estate in Bharuch, Gujarat",
@@ -19,12 +24,16 @@ export const metadata: Metadata = {
       "Bharuch's most trusted real estate developer since 1995. Premium residential flats, commercial shops, offices, villas, and townships across South Gujarat.",
     url: SITE_URL,
     type: "website",
+    siteName: SITE_NAME,
+    locale: "en_IN",
+    images: shareImages,
   },
   twitter: {
     card: "summary_large_image",
     title: "Bhumi Developers | Premium Real Estate in Bharuch, Gujarat",
     description:
       "Bharuch's most trusted real estate developer since 1995. Premium residential, commercial, and township projects across South Gujarat.",
+    images: shareImages,
   },
 };
 

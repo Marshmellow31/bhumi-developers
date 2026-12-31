@@ -6,6 +6,9 @@ import { getProjectBySlug, projects, type Project } from "@/data/projects";
 import { formatPrice } from "@/lib/utils";
 import { getDocumentUrls } from "@/lib/documents";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
+import { buildFaqJsonLd, projectFaqs } from "@/data/faqs";
+import FaqSection from "@/components/ui/FaqSection";
+import { ProjectCards, Section } from "@/components/content/blocks";
 import CTABanner from "@/components/home/CTABanner";
 import Button from "@/components/ui/Button";
 import Link from "next/link";
@@ -83,6 +86,13 @@ export default async function ProjectDetailPage({ params }: Props) {
   const logo = PROJECT_LOGOS[project.slug];
 
   const projectUrl = `${SITE_URL}/projects/${project.slug}`;
+  const faqs = projectFaqs[project.slug] ?? [];
+  // Same type first, then the rest in their usual order.
+  const related = projects
+    .filter((p) => p.slug !== project.slug)
+    .sort((a, b) => Number(b.type === project.type) - Number(a.type === project.type))
+    .slice(0, 3);
+
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -96,12 +106,14 @@ export default async function ProjectDetailPage({ params }: Props) {
     {
       "@context": "https://schema.org",
       "@type": project.type === "Residential" ? "ApartmentComplex" : "Place",
+      "@id": `${projectUrl}#place`,
       name: project.name,
       url: projectUrl,
       image: `${SITE_URL}${project.image}`,
       description: project.description.split("\n").find((p) => p.trim()) ?? project.tagline,
       address: {
         "@type": "PostalAddress",
+        ...(project.streetAddress && { streetAddress: project.streetAddress }),
         addressLocality: project.location,
         addressRegion: project.city.includes("Mumbai") ? "Maharashtra" : "Gujarat",
         addressCountry: "IN",
@@ -117,7 +129,26 @@ export default async function ProjectDetailPage({ params }: Props) {
         containedInPlace: { "@type": "City", name: project.city },
       }),
       branchOf: { "@id": `${SITE_URL}/#organization`, name: SITE_NAME },
+      ...(project.mapUrl && { hasMap: project.mapUrl }),
+      ...(project.contact && { telephone: project.contact.phones[0].number }),
+      amenityFeature: project.amenities.map((name) => ({
+        "@type": "LocationFeatureSpecification",
+        name,
+        value: true,
+      })),
     },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "@id": `${projectUrl}#page`,
+      url: projectUrl,
+      name: project.seo?.title ?? project.name,
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      publisher: { "@id": `${SITE_URL}/#organization` },
+      about: { "@id": `${projectUrl}#place` },
+      inLanguage: "en-IN",
+    },
+    ...(faqs.length > 0 ? [buildFaqJsonLd(faqs)] : []),
   ];
 
   return (
@@ -449,6 +480,8 @@ export default async function ProjectDetailPage({ params }: Props) {
                   <iframe 
                     width="100%" 
                     height="100%" 
+                    title={`Map showing ${project.name}, ${project.location}`}
+                    loading="lazy"
                     frameBorder="0" 
                     scrolling="no" 
                     marginHeight={0} 
@@ -471,6 +504,17 @@ export default async function ProjectDetailPage({ params }: Props) {
           </aside>
         </div>
       </div>
+
+      {faqs.length > 0 && <FaqSection title={`Questions About ${project.name}`} faqs={faqs} />}
+
+      <Section title="More projects by Bhumi Developers">
+        <ProjectCards projects={related} />
+        <p>
+          Looking for something else? See our <Link href="/flats-in-bharuch">flats in Bharuch</Link>,{" "}
+          <Link href="/shops-offices-in-bharuch">shops and offices in Bharuch</Link>, or the{" "}
+          <Link href="/guides/buying-property-in-bharuch">property buying guide</Link>.
+        </p>
+      </Section>
 
       <CTABanner />
     </>

@@ -43,6 +43,9 @@ const projects = [
   { href: "/projects/central-square",     label: "Central Square"    },
   { href: "/projects/city-center",        label: "City Center"       },
   { href: "/projects/fern-series",        label: "Fern Series by Marriott" },
+  { href: "/projects/pritam-residency",   label: "Pritam Residency" },
+  { href: "/projects/gacl-colony",        label: "GACL Colony" },
+  { href: "/projects/eminence",           label: "Eminence, Vadodara" },
 ];
 
 const quickLinks = [
@@ -50,6 +53,9 @@ const quickLinks = [
   { href: "/about",    label: "About Us" },
   { href: "/projects", label: "Projects" },
   { href: "/contact",  label: "Contact"  },
+  { href: "/flats-in-bharuch",          label: "Flats in Bharuch" },
+  { href: "/shops-offices-in-bharuch",  label: "Shops & Offices in Bharuch" },
+  { href: "/guides/buying-property-in-bharuch", label: "Property Buying Guide" },
 ];
 
 export default function Footer() {

@@ -80,6 +80,74 @@ export const contactFaqs: Faq[] = [
   },
 ];
 
+/** Questions shown on individual project pages, keyed by project slug. */
+export const projectFaqs: Record<string, Faq[]> = {
+  "central-square": [
+    {
+      question: "Where is Central Square in Bharuch?",
+      answer:
+        "Central Square is at Panchbatti, on Panchbatti Station Road, Bharuch 392001. The building is open on all four sides.",
+    },
+    {
+      question: "What is the price of a shop or office at Central Square?",
+      answer:
+        "Units at Central Square start from ₹32 lakh, in sizes from 450 to 3,500 sq ft. Call +91 72838 88893 for floor-wise prices and the units still available.",
+    },
+    {
+      question: "Can I open a clinic or diagnostic centre at Central Square?",
+      answer:
+        "Yes. Central Square is planned as a healthcare and business address, with space for clinics and OPDs, diagnostic and pathology labs, and pharmacies alongside offices and shops.",
+    },
+  ],
+  "solitaire-pallazzo": [
+    {
+      question: "Where is Solitaire Pallazzo?",
+      answer:
+        "Solitaire Pallazzo is in Tavra, Bharuch, on Tavra Extension Road, Zadeshwar, opposite Agrim Heights and near Vrindavan Nursery.",
+    },
+    {
+      question: "What is the price of a 3 BHK flat at Solitaire Pallazzo?",
+      answer:
+        "3 BHK flats at Solitaire Pallazzo start from ₹60 lakh. Call +91 85115 66682 for floor-wise prices, the carpet area of each flat, and payment plans.",
+    },
+    {
+      question: "What amenities does Solitaire Pallazzo have?",
+      answer:
+        "Amenities include a gym, clubhouse and indoor theatre, sky deck, pickleball and basketball courts, cricket turf, children's play area, EV charging, CCTV security, power backup for common areas, and allotted car parking.",
+    },
+  ],
+  "city-center": [
+    {
+      question: "Where is City Center in Bharuch?",
+      answer: "City Center is on Station Road, Bharuch, in the centre of the city.",
+    },
+    {
+      question: "Are shops available for rent at City Center Bharuch?",
+      answer:
+        "Yes. Shops at City Center are available both for rent and for purchase. Call +91 85115 66682 to ask which units are free now.",
+    },
+    {
+      question: "How big is City Center Bharuch and what is inside?",
+      answer:
+        "City Center covers 6 lakh sq ft with 430 units and was completed in 2023. It has shops, offices, a food court, a multiplex, a game zone, and visitor parking.",
+    },
+  ],
+  "fern-series": [
+    {
+      question: "Is there a Marriott hotel coming to Bharuch?",
+      answer:
+        "Yes. Bhumi Developers is bringing The Fern Series by Marriott to Bharuch. The hotel is an upcoming project with rooms and suites, restaurants, banquet and conference halls, and a pool and spa planned.",
+    },
+  ],
+  "gacl-colony": [
+    {
+      question: "Who built GACL Colony in Bharuch?",
+      answer:
+        "Bhumi Developers built GACL Colony in Bharuch and completed it in 1995. It has 108 houses on 7.62 acres.",
+    },
+  ],
+};
+
 /** Builds schema.org FAQPage JSON-LD from a FAQ list. */
 export const buildFaqJsonLd = (faqs: Faq[]) => ({
   "@context": "https://schema.org",

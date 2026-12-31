@@ -42,6 +42,8 @@ export interface Project {
   tour3d?: string;
   mapUrl?: string;
   coordinates?: { lat: number; lng: number };
+  /** Street address for structured data, when it is more precise than `location`. */
+  streetAddress?: string;
   /** Hand-written search metadata; falls back to generated values when absent. */
   seo?: {
     title: string;
@@ -55,6 +57,7 @@ export const projects: Project[] = [
     id: "7",
     slug: "central-square",
     name: "Central Square",
+    streetAddress: "Panch Batti Station Road",
     tagline: "A Landmark Destination for Healthcare & Business",
     seo: {
       title: "Central Square — Shops & Offices for Sale in Bharuch",
@@ -111,6 +114,7 @@ export const projects: Project[] = [
     id: "8",
     slug: "solitaire-pallazzo",
     name: "Solitaire Pallazzo",
+    streetAddress: "Opposite Agrim Heights, Near Vrindavan Nursery, Tavra Extension Road, Zadeshwar",
     tour3d: "/solitaire-3d",
     tagline: "3-BHK Luxury Residence",
     seo: {

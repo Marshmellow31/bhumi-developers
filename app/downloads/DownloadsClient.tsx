@@ -32,6 +32,7 @@ export default function DownloadsClient({ projects, totalDocs }: Props) {
       <div className="bg-background pt-36 pb-0">
         <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-14">
           <SectionHeading
+            as="h1"
             eyebrow="Resources"
             title="Brochures & Floor Plans"
             subtitle="Access complete engineering layouts, floor plans, and digital brochures for our premier commercial and residential landmarks."

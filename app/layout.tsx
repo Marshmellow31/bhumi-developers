@@ -139,6 +139,10 @@ const organizationJsonLd = {
   description:
     "Bhumi Developers is Bharuch's most trusted real estate developer since 1995, building premium residential, commercial, hospitality, and township projects across South Gujarat.",
   foundingDate: "1995",
+  foundingLocation: { "@type": "Place", name: "Bharuch, Gujarat, India" },
+  founder: { "@type": "Person", name: "Kiran Majmudar", jobTitle: "Chairman & Founder" },
+  sameAs: ["https://www.youtube.com/@BhumiDevelopers1995"],
+  subjectOf: { "@type": "WebPage", url: `${SITE_URL}/about` },
   email: "contact@bhumidevelopers.co.in",
   telephone: "+918511566682",
   priceRange: "₹28 L – ₹2.4 Cr",

@@ -53,6 +53,7 @@ export default function ProjectsPage() {
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
+      <h1 className="sr-only">Projects by Bhumi Developers in Bharuch, Vadodara, and Mumbai</h1>
       <ProjectShowcase />
     </>
   );

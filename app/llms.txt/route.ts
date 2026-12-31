@@ -49,6 +49,9 @@ ${[...homeFaqs, ...contactFaqs].map((f) => `### ${f.question}\n${f.answer}`).joi
 
 - [Home](${SITE_URL}/): Overview of Bhumi Developers
 - [Projects](${SITE_URL}/projects): All residential and commercial projects
+- [Flats in Bharuch](${SITE_URL}/flats-in-bharuch): 3 BHK flats, prices, and how to compare flat sizes
+- [Shops and offices in Bharuch](${SITE_URL}/shops-offices-in-bharuch): Central Square and City Center compared
+- [Buying property in Bharuch](${SITE_URL}/guides/buying-property-in-bharuch): RERA checks, stamp duty, GST, and documents
 - [About](${SITE_URL}/about): Company history, milestones, and leadership
 - [Hotels](${SITE_URL}/hotels): Hospitality projects including the Fern Series by Marriott
 - [Contact](${SITE_URL}/contact): Enquiries, office location, and phone numbers

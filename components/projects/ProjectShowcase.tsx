@@ -94,12 +94,12 @@ function ProjectRow({ project, index, total }: ProjectRowProps) {
           </span>
         </div>
 
-        <h3
+        <h2
           className="text-3xl md:text-4xl lg:text-5xl font-bold text-primary leading-[1.05]"
           style={{ fontFamily: "var(--font-playfair)" }}
         >
           {project.name}
-        </h3>
+        </h2>
 
         <p
           className="text-2xl md:text-3xl italic font-semibold text-primary/80 leading-relaxed -mt-2"
